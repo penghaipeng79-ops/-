@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>百家姓起源探秘</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">百家姓文化钥匙扣</div>
+            <div class="subtitle">触碰科技，传承文化</div>
+        </header>
+        
+        <div class="surname-display">
+            <div class="surname-character" id="surname-char">王</div>
+            <div class="surname-title" id="surname-title">王姓的起源与历史</div>
+        </div>
+        
+        <div class="nfc-instructions">
+            <strong>使用说明：</strong> 您通过NFC钥匙扣访问了此页面。
+        </div>
+        
+        <div class="content-section" id="content">
+            <!-- 内容将由JavaScript动态填充 -->
+        </div>
+        
+        <div class="products-section">
+            <div class="section-title">精选姓氏文化产品</div>
+            <p style="text-align: center; margin-bottom: 1.5rem;">收藏更多精彩，把文化带回家</p>
+            <div class="product-grid" id="product-grid">
+                <!-- 产品将由JavaScript动态填充 -->
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>? 2023 百家姓文化钥匙扣 | 传统文化与现代科技的完美结合</p>
+        </footer>
+    </div>
+
+    <!-- 引入数据和方法 -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

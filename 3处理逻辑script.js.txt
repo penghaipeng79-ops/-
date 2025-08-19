@@ -1,0 +1,70 @@
+// 当网页加载完成后执行
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. 从网址获取姓氏参数，例如 https://your-site.com/#王
+    const hash = window.location.hash.substring(1); // 获取 # 后面的字符
+
+    // 要显示的姓氏，如果网址里没有，默认显示'王'
+    const surnameToShow = hash || '王';
+
+    // 2. 更新页面顶部的大姓氏标题
+    document.getElementById('surname-char').textContent = surnameToShow;
+    document.getElementById('surname-title').textContent = surnameToShow + '姓的起源与历史';
+
+    // 3. 查找该姓氏的数据
+    const dataForSurname = surnameData[surnameToShow];
+    const contentEl = document.getElementById('content');
+
+    if (dataForSurname) {
+        // 如果找到数据，就动态创建HTML内容
+        contentEl.innerHTML = `
+            <h3>起源</h3>
+            <p>${dataForSurname.origin}</p>
+            <h3>历史名人</h3>
+            <p>${dataForSurname.history}</p>
+            <h3>典故故事</h3>
+            <p>${dataForSurname.story}</p>
+        `;
+    } else {
+        // 如果没找到，显示友好提示
+        contentEl.innerHTML = `
+            <p>暂无「${surnameToShow}」姓的详细资料。</p>
+            <p>您可以尝试触碰其他姓氏的NFC贴片。</p>
+        `;
+    }
+
+    // 4. 渲染推荐商品
+    renderProducts(surnameToShow);
+});
+
+// 渲染推荐商品的函数
+function renderProducts(surname) {
+    const productGridEl = document.getElementById('product-grid');
+    productGridEl.innerHTML = ''; // 先清空容器
+
+    // 筛选出需要显示的商品：关键词包含当前姓氏 或 包含 'all'
+    const productsToShow = recommendedProducts.filter(product =>
+        product.keywords.includes(surname) || product.keywords.includes('all')
+    );
+
+    // 如果筛选后没有商品，可以显示一个默认商品或什么都不显示
+    if (productsToShow.length === 0) {
+        productGridEl.innerHTML = '<p>暂无推荐商品。</p>';
+        return;
+    }
+
+    // 遍历商品数组，为每个商品创建HTML元素
+    productsToShow.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+            <div class="product-image">${product.name.charAt(0)}</div>
+            <div class="product-details">
+                <div class="product-name">${product.name}</div>
+                <div class="product-desc">${product.desc}</div>
+                <div class="product-price">${product.price}</div>
+                <button class="buy-button" onclick="alert('即将带您购买: ${product.name}')">立即购买</button>
+            </div>
+        `;
+        productGridEl.appendChild(productCard);
+    });
+}
